@@ -732,6 +732,17 @@ namespace FormNewUI
             g.DefaultCellStyle.Padding = new Padding(g.LogicalToDeviceUnits(8), 0, 0, 0);
             g.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(0xFA, 0xFA, 0xFA);
             g.RowHeadersVisible = false;
+            // v1.1.1：表头列间灰色细分隔线（上下留白、末列不画），让各列标题有明确区分
+            g.CellPainting += delegate(object s, DataGridViewCellPaintingEventArgs e)
+            {
+                if (e.RowIndex >= 0 || e.ColumnIndex < 0 || e.ColumnIndex >= g.Columns.Count - 1) return;
+                e.Paint(e.ClipBounds, e.PaintParts);
+                int inset = g.LogicalToDeviceUnits(7);
+                using (Pen pen = new Pen(Color.FromArgb(0xD8, 0xD9, 0xDC)))
+                    e.Graphics.DrawLine(pen, e.CellBounds.Right - 1, e.CellBounds.Top + inset,
+                        e.CellBounds.Right - 1, e.CellBounds.Bottom - inset);
+                e.Handled = true;
+            };
             // 保留自定义表头行高：后续 LayoutTableHeaders 会按实测重设 ColumnHeadersHeight，此处只给默认值
         }
 

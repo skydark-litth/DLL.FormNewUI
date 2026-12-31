@@ -416,6 +416,7 @@ namespace FormNewUI
                     x += cw[i];
                 }
             }
+            DrawHeaderDividers(g, cw, fx, LogicalToDeviceUnits(1), hh);
             using (Pen div = new Pen(UiTheme.Divider)) g.DrawLine(div, fx, hh - 1, fx + fw, hh - 1);
 
             // 3) 行区
@@ -469,6 +470,21 @@ namespace FormNewUI
                 g.DrawPath(pen, fp);
         }
 
+        /// <summary>表头列间分隔线：在每列右缘画一条上下留白的灰色细线（末列不画），让各列标题有明确区分。</summary>
+        private void DrawHeaderDividers(Graphics g, int[] cw, int fx, int fy, int hh)
+        {
+            int inset = LogicalToDeviceUnits(7);
+            using (Pen pen = new Pen(Color.FromArgb(0xD8, 0xD9, 0xDC)))
+            {
+                int x = fx;
+                for (int i = 0; i < Columns.Count - 1; i++)
+                {
+                    x += cw[i];
+                    g.DrawLine(pen, x, fy + inset, x, fy + hh - inset);
+                }
+            }
+        }
+
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
@@ -511,6 +527,7 @@ namespace FormNewUI
                     x += cw[i];
                 }
             }
+            DrawHeaderDividers(g, cw, fx, fy, hh);
             using (Pen div = new Pen(UiTheme.Divider)) g.DrawLine(div, fx, fy + hh - 1, fx + fw, fy + hh - 1);
 
             // 行区裁剪

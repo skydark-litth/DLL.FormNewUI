@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1 (2026-12-31)
+
+表格表头视觉细节：
+
+- `UiList` 新增 `DrawHeaderDividers`：`DrawAsCard` 与 `OnPaint` 两处在表头列间画 `0xD8D9DC` 灰色细线（上下留白 7 逻辑像素、末列不画）。
+- `UiTheme.SkinGrid` 增加表头 `CellPainting` 自绘列间分隔线（`e.Handled = true`），与 `UiList` 保持一致。
+- `UiVersion.Value` 与 `FormNewUI.csproj` 的 `<Version>` 改为 `1.1.1`（`AssemblyVersion` / `FileVersion` 保持 `1.1.0.0`）。
+
 ## 1.1.0 (2026-12-31)
 
 全量更名，无功能改动：

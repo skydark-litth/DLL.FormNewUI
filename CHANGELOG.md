@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2 (2026-12-31)
+
+自绘复选框文字对齐：
+
+- `UiTheme.DrawCheck` 改为读取 `CheckBox.TextAlign`：`MiddleRight` / `TopRight` / `BottomRight` 使用 `TextFormatFlags.Right` 并右内缩 2 逻辑像素；居中对齐使用 `HorizontalCenter`；其余默认左对齐。
+- `UiVersion.Value` 与 `FormNewUI.csproj` 的 `<Version>` 改为 `1.1.2`（`AssemblyVersion` / `FileVersion` 保持 `1.1.0.0`）。
+
 ## 1.1.1 (2026-12-31)
 
 表格表头视觉细节：

@@ -577,9 +577,21 @@ namespace FormNewUI
             }
             if (cb.Checked) DrawCheckMark(g, new Rectangle(bx, by, box, box));
             int tx = bx + box + cb.LogicalToDeviceUnits(6);
-            Rectangle tr = new Rectangle(tx, 0, Math.Max(1, cb.ClientSize.Width - tx), cb.ClientSize.Height);
-            TextRenderer.DrawText(g, cb.Text, cb.Font, tr, cb.Enabled ? TextPrimary : TextDisabled,
-                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
+            // 文字水平对齐跟随 TextAlign（默认 MiddleLeft=左对齐；MiddleRight 时文字右对齐到控件右缘，留 2 逻辑像素内缩）
+            TextFormatFlags tf = TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis;
+            ContentAlignment ta = cb.TextAlign;
+            int rightInset = 0;
+            if (ta == ContentAlignment.MiddleRight || ta == ContentAlignment.TopRight || ta == ContentAlignment.BottomRight)
+            {
+                tf |= TextFormatFlags.Right;
+                rightInset = cb.LogicalToDeviceUnits(2);
+            }
+            else if (ta == ContentAlignment.MiddleCenter || ta == ContentAlignment.TopCenter || ta == ContentAlignment.BottomCenter)
+                tf |= TextFormatFlags.HorizontalCenter;
+            else
+                tf |= TextFormatFlags.Left;
+            Rectangle tr = new Rectangle(tx, 0, Math.Max(1, cb.ClientSize.Width - tx - rightInset), cb.ClientSize.Height);
+            TextRenderer.DrawText(g, cb.Text, cb.Font, tr, cb.Enabled ? TextPrimary : TextDisabled, tf);
         }
 
         private static void DrawCheckMark(Graphics g, Rectangle box)

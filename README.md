@@ -1,6 +1,6 @@
 # FormNewUI
 
-现代浅色 WinForms 界面库（v1.1.1）：自带主题令牌与控件皮肤、DPI 缩放引擎、以及一组自绘控件。
+现代浅色 WinForms 界面库（v1.1.2）：自带主题令牌与控件皮肤、DPI 缩放引擎、以及一组自绘控件。
 零第三方依赖，支持 **net48** 与 **net8.0-windows** 双目标。
 
 ![gallery](docs/gallery.png)
